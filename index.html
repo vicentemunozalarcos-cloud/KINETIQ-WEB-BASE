@@ -1,6 +1,31 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<!-- ── Consent Mode v2: por defecto no se guarda nada hasta que el visitante acepte ── -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('consent', 'default', {
+    analytics_storage: 'denied', ad_storage: 'denied',
+    ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500
+  });
+  try {
+    if (localStorage.getItem('kx_cookies') === 'aceptadas') {
+      gtag('consent', 'update', {
+        analytics_storage: 'granted', ad_storage: 'granted',
+        ad_user_data: 'granted', ad_personalization: 'granted'
+      });
+    }
+  } catch (e) {}
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5CM637MK');</script>
+<!-- End Google Tag Manager -->
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dolor, artrosis y osteoporosis en Valencia | Kinetiq</title>
@@ -5383,5 +5408,54 @@
 </div>
 
 
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5CM637MK"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!-- ── Aviso de cookies (sin cookies hasta aceptar) ── -->
+<style>
+  .kx-cookies { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 9999;
+    max-width: 640px; margin: 0 auto; background: #fff; color: var(--gris);
+    border: 1px solid var(--verde-line); border-radius: var(--radius-md);
+    box-shadow: 0 12px 32px rgba(26,33,40,.12); padding: 1.1rem 1.25rem;
+    font-family: var(--font-body); font-size: .9rem; line-height: 1.55; }
+  .kx-cookies[hidden] { display: none; }
+  .kx-cookies p { margin: 0 0 .9rem; }
+  .kx-cookies a { color: var(--verde-hover); text-decoration: underline; }
+  .kx-cookies-btns { display: flex; gap: .6rem; justify-content: flex-end; flex-wrap: wrap; }
+  .kx-cookies-btns button { font: inherit; font-weight: 600; cursor: pointer;
+    padding: .55rem 1.1rem; border-radius: 999px; border: 1px solid var(--verde);
+    background: #fff; color: var(--verde-hover); }
+  .kx-cookies-btns .kx-acept { background: var(--verde); color: #fff; }
+  .kx-cookies-btns button:hover { background: var(--verde-suave); }
+  .kx-cookies-btns .kx-acept:hover { background: var(--verde-hover); }
+</style>
+<div class="kx-cookies" id="kxCookies" role="dialog" aria-label="Aviso de cookies" hidden>
+  <p>Usamos cookies de medición (Google Analytics y Google Tag Manager) para saber qué páginas se visitan y mejorar la web. Puedes aceptarlas o rechazarlas. Más información en nuestra página de <a href="cookies.html">Cookies</a>.</p>
+  <div class="kx-cookies-btns">
+    <button type="button" id="kxRechazar">Rechazar</button>
+    <button type="button" class="kx-acept" id="kxAceptar">Aceptar</button>
+  </div>
+</div>
+<script>
+(function () {
+  var box = document.getElementById('kxCookies');
+  var eleccion = null;
+  try { eleccion = localStorage.getItem('kx_cookies'); } catch (e) {}
+  if (!eleccion) box.hidden = false;
+  function guardar(valor) {
+    try { localStorage.setItem('kx_cookies', valor); } catch (e) {}
+    if (valor === 'aceptadas') {
+      gtag('consent', 'update', {
+        analytics_storage: 'granted', ad_storage: 'granted',
+        ad_user_data: 'granted', ad_personalization: 'granted'
+      });
+    }
+    box.hidden = true;
+  }
+  document.getElementById('kxAceptar').addEventListener('click', function () { guardar('aceptadas'); });
+  document.getElementById('kxRechazar').addEventListener('click', function () { guardar('rechazadas'); });
+})();
+</script>
 </body>
 </html>
