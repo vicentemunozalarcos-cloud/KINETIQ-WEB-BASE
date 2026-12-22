@@ -4489,7 +4489,16 @@
       });
   }
 
-  cargarResenas();
+  // Las reseñas se pintan al acercarse a ellas. Si se pintan al cargar, el
+  // carrusel se recoloca solo y Google deja de medir la carga (NO_LCP).
+  (function(){
+    var seccion = document.getElementById('testimonios');
+    if (!seccion || !('IntersectionObserver' in window)) { cargarResenas(); return; }
+    var obs = new IntersectionObserver(function(e){
+      if (e[0].isIntersecting) { obs.disconnect(); cargarResenas(); }
+    }, { rootMargin: '400px 0px' });
+    obs.observe(seccion);
+  })();
 
 
   // ═══════════════════════════════════════════════════
